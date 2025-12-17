@@ -1,0 +1,394 @@
+/* Appended styles for Dark Mode support and missing page styles */
+
+/* Additional CSS Variables */
+:root {
+    --table-header-bg: rgba(102, 126, 234, 0.1);
+    --table-row-hover: rgba(102, 126, 234, 0.05);
+    --locked-bg: rgba(245, 245, 245, 0.95);
+    --locked-border: #ccc;
+    --locked-text: #999;
+}
+
+[data-theme="dark"] {
+    --table-header-bg: rgba(156, 163, 255, 0.15);
+    --table-row-hover: rgba(156, 163, 255, 0.1);
+    --locked-bg: rgba(40, 40, 60, 0.8);
+    --locked-border: #555;
+    --locked-text: #888;
+}
+
+/* Fix existing hardcoded colors - Clasificacion Container */
+.clasificacion-container {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px var(--shadow-color);
+    padding: 2.5rem;
+    animation: slideInUp 0.4s ease-out;
+}
+
+.clasificacion-container .subtitle {
+    color: var(--text-primary);
+    opacity: 0.8;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Tabla de Clasificación */
+.tabla-clasificacion {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 2rem;
+    background: var(--card-bg-alt);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.tabla-clasificacion thead {
+    background: var(--table-header-bg);
+    color: var(--text-secondary);
+}
+
+.tabla-clasificacion th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tabla-clasificacion tbody tr {
+    transition: all 0.2s ease;
+    background: var(--card-bg);
+}
+
+.tabla-clasificacion tbody tr:hover {
+    background: var(--table-row-hover);
+    transform: scale(1.01);
+}
+
+.tabla-clasificacion tbody tr.user-highlight {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    font-weight: 700;
+    border-left: 4px solid var(--border-color);
+}
+
+.tabla-clasificacion td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    color: var(--text-primary);
+}
+
+.tabla-clasificacion .posicion {
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 60px;
+    text-align: center;
+}
+
+.tabla-clasificacion .posicion-1 {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.tabla-clasificacion .posicion-2 {
+    color: #c0c0c0;
+    text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+}
+
+.tabla-clasificacion .posicion-3 {
+    color: #cd7f32;
+    text-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+}
+
+.tabla-clasificacion .nivel,
+.tabla-clasificacion .puntos {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.tabla-clasificacion .logros-column {
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Profile Page Styles */
+.profile-section {
+    background: var(--card-bg-alt);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 8px 20px var(--shadow-color);
+    animation: slideInUp 0.3s ease-out;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.info-card {
+    background: var(--card-bg);
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px var(--shadow-color);
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+.stat-icon {
+    font-size: 2rem;
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    opacity: 0.8;
+    font-weight: 600;
+}
+
+.password-form {
+    max-width: 500px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#password-feedback {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#password-feedback.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: #047857;
+    border: 2px solid #10b981;
+}
+
+#password-feedback.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #991b1b;
+    border: 2px solid #ef4444;
+}
+
+.achievement-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Fix hardcoded colors in existing styles */
+.zone-card {
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-bg-alt) 100%) !important;
+    border-color: var(--border-color) !important;
+}
+
+.zone-card h3 {
+    color: var(--text-secondary) !important;
+}
+
+.zone-card p {
+    color: var(--text-primary) !important;
+}
+
+.achievement-card {
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-bg-alt) 100%) !important;
+    border-color: var(--border-color) !important;
+}
+
+.achievement-card.locked {
+    background: linear-gradient(135deg, var(--locked-bg) 0%, var(--card-bg-alt) 100%) !important;
+    border-color: var(--locked-border) !important;
+}
+
+.achievement-card.locked .achievement-icon {
+    background: linear-gradient(135deg, var(--locked-border) 0%, var(--locked-text) 100%) !important;
+    border-color: var(--locked-text) !important;
+}
+
+.achievement-card.locked .achievement-footer {
+    color: var(--locked-text) !important;
+}
+
+.achievement-name {
+    color: var(--text-secondary) !important;
+}
+
+.achievement-desc {
+    color: var(--text-primary) !important;
+}
+
+.achievement-footer {
+    color: var(--text-secondary) !important;
+}
+
+#challenge-section {
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-bg-alt) 100%) !important;
+    border-color: var(--border-color) !important;
+}
+
+.challenge-card {
+    background: linear-gradient(135deg, var(--card-bg-alt) 0%, var(--card-bg) 100%) !important;
+    border-color: var(--border-color) !important;
+}
+
+#challenge-statement {
+    color: var(--text-primary) !important;
+}
+
+#answer-input {
+    background: var(--input-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+#answer-input:disabled {
+    background: var(--input-disabled-bg) !important;
+    border-color: var(--locked-border) !important;
+}
+
+#explanation-text {
+    background: var(--input-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+#hint-text {
+    background: var(--input-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Next Question Button - Ensure visibility */
+#next-question-button {
+    display: inline-block !important;
+    margin: 1rem 0.5rem 0 0;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+#next-question-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+#next-question-button.hidden {
+    display: none !important;
+    visibility: hidden !important;
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logros - Ciudad Discreta</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-dark-mode-fixes.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Ciudad Discreta</h1>
+            <div id="player-info">
+                <button id="theme-toggle" title="Cambiar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="clasificacion-container">
+            <div class="achievement-header-container">
+                <div>
+                    <h1>Logros</h1>
+                    <p class="subtitle">Tus logros: desbloqueados y pendientes</p>
+                </div>
+                <div class="nav-buttons">
+                    <button onclick="window.location.href='index.html'" class="button">Volver</button>
+                    <button onclick="window.location.href='clasificacion.html'" class="button">Clasificación</button>
+                </div>
+            </div>
+
+            <div id="logros-grid" class="achievements-grid" aria-live="polite">
+                <!-- Logros se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const playerId = localStorage.getItem('playerId');
+
+        async function cargarLogros() {
+            if (!playerId) {
+                window.location.href = '/login.html';
+                return;
+            }
+            try {
+                const res = await fetch(`/api/logros-todos/${playerId}`);
+                const logros = await res.json();
+                const grid = document.getElementById('logros-grid');
+                grid.innerHTML = '';
+
+                logros.forEach(l => {
+                    const card = document.createElement('div');
+                    card.className = 'achievement-card';
+                    if (!l.desbloqueado) card.classList.add('locked');
+
+                    const icon = l.desbloqueado ? '🏆' : '🔒';
+
+                    card.innerHTML = `
+                        <div class="achievement-card-header">
+                            <div class="achievement-icon" aria-hidden="true">${icon}</div>
+                            <div class="achievement-info">
+                                <div class="achievement-name">${l.nombre}</div>
+                                <div class="achievement-req">Requiere ${l.puntos_requeridos} pts</div>
+                            </div>
+                        </div>
+                        <div class="achievement-desc">${l.descripcion}</div>
+                        <div class="achievement-footer">${l.desbloqueado ? `Obtenido: ${new Date(l.fecha_obtenido).toLocaleDateString()}` : 'Bloqueado'}</div>
+                    `;
+
+                    grid.appendChild(card);
+                });
+
+            } catch (e) {
+                console.error('Error al cargar logros:', e);
+            }
+        }
+
+        cargarLogros();
+    </script>
+    <script src="theme-toggle.js"></script>
+</body>
+
+</html>

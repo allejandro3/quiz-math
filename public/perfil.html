@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Ciudad Discreta</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-dark-mode-fixes.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Ciudad Discreta</h1>
+            <div id="player-info">
+                <span id="player-name"></span>
+                <button onclick="window.location.href='index.html'" class="button">Volver al Juego</button>
+                <button id="theme-toggle" title="Cambiar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="logout-button" class="secondary-button">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <div class="clasificacion-container">
+            <div>
+                <h1>Mi Perfil</h1>
+                <p>Información personal y estadísticas</p>
+            </div>
+
+            <!-- Información Personal -->
+            <section class="profile-section">
+                <h2 class="section-title">📋 Información Personal</h2>
+                <div class="profile-info-grid">
+                    <div class="info-card">
+                        <span class="info-label">Nombre de Usuario</span>
+                        <span class="info-value" id="profile-name">-</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="profile-email">-</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Fecha de Registro</span>
+                        <span class="info-value" id="profile-date">-</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Nivel Actual</span>
+                        <span class="info-value" id="profile-level">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estadísticas -->
+            <section class="profile-section">
+                <h2 class="section-title">📊 Estadísticas</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="stat-points">0</span>
+                            <span class="stat-label">Puntos Totales</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="stat-correct">0</span>
+                            <span class="stat-label">Respuestas Correctas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="stat-incorrect">0</span>
+                            <span class="stat-label">Respuestas Incorrectas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="stat-accuracy">0%</span>
+                            <span class="stat-label">Precisión</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎖️</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="stat-achievements">0</span>
+                            <span class="stat-label">Logros Desbloqueados</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📍</div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="stat-rank">-</span>
+                            <span class="stat-label">Posición en Ranking</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cambiar Contraseña -->
+            <section class="profile-section">
+                <h2 class="section-title">🔒 Cambiar Contraseña</h2>
+                <form id="change-password-form" class="password-form">
+                    <div class="form-group">
+                        <label for="current-password">Contraseña Actual</label>
+                        <input type="password" id="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Nueva Contraseña</label>
+                        <input type="password" id="new-password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirmar Nueva Contraseña</label>
+                        <input type="password" id="confirm-password" required minlength="6">
+                    </div>
+                    <button type="submit" class="button">Cambiar Contraseña</button>
+                    <p id="password-feedback" class="hidden"></p>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <script src="confetti.js"></script>
+    <script src="theme-toggle.js"></script>
+    <script src="perfil.js"></script>
+</body>
+
+</html>

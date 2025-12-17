@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudad Discreta - Juego de Matemáticas Discretas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-dark-mode-fixes.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Ciudad Discreta</h1>
+            <div id="player-info">
+                <span id="player-name"></span>
+                <span id="player-points"></span>
+                <button onclick="window.location.href='perfil.html'" class="button">Mi Perfil</button>
+                <button onclick="window.location.href='clasificacion.html'" class="button">Ver Clasificación</button>
+                <button onclick="window.location.href='logros.html'" class="button">Ver Logros</button>
+                <button id="theme-toggle" title="Cambiar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="logout-button" class="secondary-button">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <nav id="city-map" class="hidden">
+            <h2>Mapa de la Ciudad</h2>
+            <div id="loading-zones" class="loading-container hidden">
+                <div class="loading-spinner"></div>
+                <span class="loading-text">Cargando zonas...</span>
+            </div>
+            <div id="zones-container"></div>
+        </nav>
+
+        <main id="challenge-section" class="hidden">
+            <div class="zone-header">
+                <h2 id="zone-name"></h2>
+                <button id="back-to-map" class="secondary-button">Volver al Mapa</button>
+            </div>
+
+            <!-- Barra de progreso -->
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progress-text">Pregunta 0 de 0</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="challenge-card">
+                <p id="challenge-statement"></p>
+                <input type="text" id="answer-input" placeholder="Escribe tu respuesta aquí">
+                <button id="submit-button">Enviar Respuesta</button>
+                <p id="feedback"></p>
+
+                <!-- Navigation buttons for questions -->
+                <div id="question-nav" class="question-navigation hidden">
+                    <button id="prev-question-btn" class="nav-btn button">← Pregunta Anterior</button>
+                    <button id="next-question-btn" class="nav-btn button">Siguiente Pregunta →</button>
+                </div>
+
+                <!-- Contenedor para la explicación -->
+                <div id="explanation-container" class="hidden">
+                    <div class="explanation-header">
+                        <span class="explanation-icon">💡</span>
+                        <span class="explanation-title">Explicación</span>
+                    </div>
+                    <p id="explanation-text"></p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Achievements moved to a dedicated page: public/logros.html -->
+    </div>
+    <script src="confetti.js?v=6"></script>
+    <script src="theme-toggle.js?v=6"></script>
+    <script src="app.js?v=6"></script>
+</body>
+
+</html>

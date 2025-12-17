@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ciudad Discreta — Inicio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="brand">
+        <div style="position: absolute; top: 20px; left: 20px;">
+          <button id="theme-toggle" aria-label="Cambiar tema">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+        <h1>Ciudad Discreta</h1>
+        <p>Reconstruye la ciudad resolviendo retos de matemáticas discretas</p>
+      </div>
+
+      <div class="forms">
+        <div class="tabs">
+          <button id="tab-login" class="active">Iniciar sesión</button>
+          <button id="tab-register">Registrarse</button>
+        </div>
+
+        <form id="login-form" class="form active">
+          <input type="email" id="login-email" placeholder="Email" required />
+          <input type="password" id="login-password" placeholder="Contraseña" required />
+          <button type="submit" class="primary">Entrar</button>
+          <p class="message" id="login-message"></p>
+        </form>
+
+        <form id="register-form" class="form">
+          <input type="text" id="reg-name" placeholder="Nombre de usuario" required />
+          <input type="email" id="reg-email" placeholder="Email" required />
+          <input type="password" id="reg-password" placeholder="Contraseña" required />
+          <button type="submit" class="primary">Crear cuenta</button>
+          <p class="message" id="reg-message"></p>
+        </form>
+      </div>
+
+      <div class="footer">
+        <small>Juego educativo — Ciudad Discreta</small>
+      </div>
+    </div>
+  </div>
+  <script src="theme-toggle.js"></script>
+  <script src="login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,3 @@
+-- Insertar usuario admin por defecto
+-- Usuario: admin
+-- Contraseña: admin123

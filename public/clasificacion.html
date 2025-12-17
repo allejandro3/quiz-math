@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación - Ciudad Discreta</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-dark-mode-fixes.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Ciudad Discreta</h1>
+            <div id="player-info">
+                <button id="theme-toggle" title="Cambiar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="clasificacion-container">
+            <h1>Clasificación</h1>
+            <p class="subtitle">Consulta el ranking y compite con otros jugadores</p>
+            <div class="nav-buttons">
+                <button onclick="window.location.href='index.html'" class="button">Volver al Juego</button>
+                <button onclick="actualizarClasificacion()" class="button">Actualizar</button>
+            </div>
+            <table class="tabla-clasificacion">
+                <thead>
+                    <tr>
+                        <th>Pos.</th>
+                        <th>Jugador</th>
+                        <th>Nivel</th>
+                        <th>Puntos</th>
+                        <th class="logros-column">Logros</th>
+                    </tr>
+                </thead>
+                <tbody id="clasificacion-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let jugadorActual = localStorage.getItem('playerId');
+
+        async function cargarClasificacion() {
+            try {
+                const response = await fetch('/api/clasificacion');
+                const jugadores = await response.json();
+
+                const tbody = document.getElementById('clasificacion-body');
+                tbody.innerHTML = '';
+
+                jugadores.forEach(jugador => {
+                    const tr = document.createElement('tr');
+                    if (jugador.id_jugador === parseInt(jugadorActual)) {
+                        tr.classList.add('user-highlight');
+                    }
+
+                    tr.innerHTML = `
+                        <td class="posicion ${jugador.posicion <= 3 ? 'posicion-' + jugador.posicion : ''}">${jugador.posicion}</td>
+                        <td>${jugador.nombre}</td>
+                        <td class="nivel">${jugador.nivel_actual}</td>
+                        <td class="puntos">${jugador.puntos_totales}</td>
+                        <td class="logros logros-column">${jugador.total_logros}</td>
+                    `;
+
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('Error al cargar clasificación:', error);
+            }
+        }
+
+        function actualizarClasificacion() {
+            cargarClasificacion();
+        }
+
+        // Cargar clasificación inicial
+        cargarClasificacion();
+
+        // Actualizar cada 30 segundos
+        setInterval(cargarClasificacion, 30000);
+    </script>
+    <script src="theme-toggle.js"></script>
+</body>
+
+</html>
